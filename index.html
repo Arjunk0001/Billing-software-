@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Pro Billing Software</title>
+    <!-- <link rel="stylesheet" href="style.css"> -->
+<style>
+    body {
+    font-family: Arial;
+    background: #f0f2f5;
+    margin: 0;
+    padding: 20px;
+}
+
+.container {
+    max-width: 900px;
+    margin: auto;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+
+h2 {
+    text-align: center;
+}
+
+input {
+    padding: 8px;
+    margin: 5px;
+    width: 150px;
+}
+
+button {
+    padding: 8px 15px;
+    border: none;
+    cursor: pointer;
+    background: #2c3e50;
+    color: white;
+    border-radius: 5px;
+}
+
+button:hover {
+    background: #1a252f;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+th, td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: center;
+}
+
+.calc-box {
+    margin-top: 15px;
+}
+
+.totals {
+    margin-top: 15px;
+}
+
+.buttons {
+    margin-top: 15px;
+}
+
+.signature {
+    margin-top: 50px;
+    text-align: right;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    input {
+        width: 100%;
+        display: block;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<h2>Pro Billing Software</h2>
+
+<div class="customer-box">
+    <input type="text" id="customerName" placeholder="Customer Name">
+    <input type="text" id="customerMobile" placeholder="Mobile Number">
+</div>
+
+<div class="item-box">
+    <input type="text" id="itemName" placeholder="Item Name">
+    <input type="number" id="price" placeholder="Price">
+    <input type="number" id="qty" placeholder="Qty">
+    <button onclick="addItem()">Add</button>
+</div>
+
+<table>
+    <thead>
+        <tr>
+            <th>Item</th>
+            <th>Price</th>
+            <th>Qty</th>
+            <th>Total</th>
+            <th>Remove</th>
+        </tr>
+    </thead>
+    <tbody id="billItems"></tbody>
+</table>
+
+<div class="calc-box">
+    <label>Discount %</label>
+    <input type="number" id="discount" value="0" oninput="calculateTotal()">
+
+    <label>GST %</label>
+    <input type="number" id="gst" value="18" oninput="calculateTotal()">
+</div>
+
+<div class="totals">
+    <p>Subtotal: ₹ <span id="subtotal">0</span></p>
+    <p>GST: ₹ <span id="gstAmount">0</span></p>
+    <h3>Grand Total: ₹ <span id="grandTotal">0</span></h3>
+</div>
+
+<div class="buttons">
+    <button onclick="saveBill()">Save</button>
+    <button onclick="printBill()">Print</button>
+    <button onclick="downloadPDF()">Download PDF</button>
+</div>
+
+<div class="signature">
+    <p>________________________</p>
+    <p>Authorized Signature</p>
+</div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
